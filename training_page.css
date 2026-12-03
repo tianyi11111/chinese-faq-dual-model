@@ -1,0 +1,412 @@
+.training-main {
+    min-width: 0;
+    gap: 16px;
+    padding: 22px 24px 25px;
+}
+
+.training-main :is(h1, h2, h3) {
+    color: var(--ink);
+}
+
+.training-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+    align-items: center;
+    gap: 16px 28px;
+    padding: 24px;
+    border: 1px solid #d6e3f6;
+    border-radius: 14px;
+    background: linear-gradient(105deg, #f1f6ff, #eaf1ff);
+}
+
+.training-intro h1 {
+    font-size: clamp(24px, 3.5vw, 38px);
+    font-weight: 700;
+    letter-spacing: -.035em;
+    line-height: 1.2;
+}
+
+.training-intro p, .training-note {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.training-intro p, .training-section-title p {
+    margin-top: 5px !important;
+}
+
+.training-stat-grid, .training-run-summary, .training-pair, .architectures,
+.training-main .training-charts, .training-main .training-parameter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.training-stat-grid {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+    gap: 0;
+}
+
+.training-stat {
+    display: grid;
+    align-content: start;
+    gap: 3px;
+    padding: 3px 13px;
+    border-left: 1px solid var(--line);
+}
+
+.training-stat strong {
+    color: var(--ink);
+    font-size: clamp(16px, 2.1vw, 25px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+}
+
+.training-stat span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#training-tabs {
+    border: 0;
+    background: transparent;
+}
+
+#training-tabs [role="tablist"] {
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #eaf0fb;
+}
+
+#training-tabs [role="tab"] {
+    padding: 8px 15px;
+    border: 0;
+    border-radius: 6px;
+    color: var(--muted);
+    font-weight: 650;
+}
+
+#training-tabs [role="tab"][aria-selected="true"] {
+    background: #fff;
+    box-shadow: 0 1px 4px #153d7b18;
+    color: var(--accent);
+}
+
+#training-tabs [role="tabpanel"] {
+    border: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.training-main :is(.training-surface, .training-accordion) {
+    min-width: 0 !important;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.training-section-title h2 {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.training-main :is(.training-search-controls, .training-pagination) {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.training-main .training-pagination [id="training-page-status"] {
+    flex: 1;
+    min-width: 0 !important;
+}
+
+.training-main .training-action {
+    width: fit-content;
+    min-width: 120px;
+    align-self: flex-start;
+}
+
+.training-main button.primary {
+    background: var(--accent);
+    color: #fff;
+}
+
+#training-model-selection label:has(input:checked) {
+    border-color: #9fb9e8;
+    background: var(--accent-soft);
+}
+
+#training-model-selection label:has(input:checked) > span {
+    color: var(--accent);
+}
+
+.training-main .training-table {
+    min-width: 0 !important;
+}
+
+.training-main .training-table .virtual-table-viewport {
+    border: 1px solid #d5e2f4;
+    border-radius: 8px;
+    scrollbar-color: #88a6d7 #eef3fb;
+}
+
+.training-main .training-table :is(th, [role="columnheader"]) {
+    background-color: #e7effc !important;
+    color: var(--ink);
+    border-bottom: 1px solid #aec3e8;
+}
+
+.training-main .training-table :is(th, [role="columnheader"]) .text {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+.training-main .training-table :is(td, [role="gridcell"]) {
+    color: var(--text);
+    border-bottom: 1px solid #d9e3f1;
+}
+
+.training-main .training-table :is(th, td, [role="columnheader"], [role="gridcell"]) .text {
+    font-family: Inter, "Segoe UI", "Microsoft YaHei UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.training-main .training-table :is(th, [role="gridcell"]) > .cell-wrap {
+    padding-block: 5px;
+}
+
+.training-main .training-table [role="gridcell"][aria-colindex="1"] .text {
+    color: #204c96;
+    font-weight: 650;
+}
+
+.training-main .training-table [role="gridcell"][aria-selected="true"] {
+    background: #dce8ff;
+}
+
+.training-main :is(#platform-faq-table, #platform-model-inventory, #platform-history-table,
+    #csv-issues, #training-original-split, #training-draft-split, #training-checkpoints, #platform-benchmark-table)
+  :is([role="columnheader"], [role="gridcell"])[aria-colindex="1"] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    box-shadow: 1px 0 #d5e2f4;
+}
+
+.training-main :is(#platform-faq-table, #platform-model-inventory, #platform-history-table,
+    #csv-issues, #training-original-split, #training-draft-split, #training-checkpoints, #platform-benchmark-table)
+  [role="gridcell"][aria-colindex="1"] {
+    background: #f5f8ff;
+}
+
+#training-faq-table td {
+    cursor: pointer;
+}
+
+.training-record, .training-pair article, .training-notice, .architecture {
+    min-width: 0;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f6f9ff;
+}
+
+.training-record p, .training-pair article p {
+    margin-top: 6px !important;
+    color: var(--text);
+    line-height: 1.72;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.training-main h3 {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.training-pair h3 {
+    margin-bottom: 8px !important;
+}
+
+.training-notice {
+    color: var(--ink);
+}
+
+.training-main [data-model="bilstm"], .training-main .model-bilstm {
+    --series: #2458b5;
+    --series-background: #edf4ff;
+}
+
+.training-main [data-model="bigru"], .training-main .model-bigru {
+    --series: #4e627f;
+    --series-background: #f1f4f9;
+}
+
+.training-main .training-model-label, .training-main .model-card .match-score {
+    color: var(--series);
+    font-weight: 700;
+}
+
+.training-run-summary article, .training-parameter-model, .architecture {
+    display: grid;
+    gap: 8px;
+    min-width: 0 !important;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border-top: 3px solid var(--series);
+    background: var(--series-background);
+}
+
+.training-main :is(.training-run-summary, .training-parameter-model, .architecture) h3 {
+    color: var(--series);
+}
+
+.training-run-summary article {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.training-run-summary h3 {
+    grid-column: 1 / -1;
+}
+
+.training-run-summary .training-stat strong, .architecture .training-stat strong {
+    font-size: 16px;
+}
+
+.training-run-summary .training-stat {
+    padding-inline: 8px;
+}
+
+.architecture-input, .architecture-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.architecture-input > span, .architecture-stage {
+    padding: 7px 8px;
+    border: 1px solid #d8e4f5;
+    border-radius: 6px;
+    background: #fff;
+    text-align: center;
+}
+
+.architecture-stage {
+    display: grid;
+    gap: 2px;
+    position: relative;
+}
+
+.architecture-stage::before {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 1px;
+    height: 8px;
+    background: var(--series);
+    content: "";
+}
+
+.architecture-stage span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.architecture-facts {
+    margin-top: 5px;
+}
+
+#training-comparison-tab #dashboard-search {
+    padding: 15px 17px;
+}
+
+#training-comparison-tab #dashboard-search .search-heading h3 {
+    font-size: 19px;
+}
+
+#training-comparison-tab #dashboard-results {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#training-comparison-tab .answer-content > p {
+    max-width: 100ch;
+}
+
+#training-comparison-tab #dashboard-models {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+    border-radius: 0 0 13px 13px;
+}
+
+#training-comparison-tab .dashboard-model-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#training-comparison-tab .model-card + .model-card {
+    padding-left: 12px;
+    border-top: 0;
+    border-left: 1px solid var(--line);
+}
+
+@media (max-width: 900px) {
+    .training-main {
+        width: 100%;
+        max-width: 100%;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .training-main, .training-main :is(.training-surface, .training-accordion) {
+        padding: 12px;
+    }
+
+    .training-intro, .training-run-summary, .training-pair, .architectures,
+    .training-main :is(.training-charts, .training-parameter-grid),
+    #training-comparison-tab .dashboard-model-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .training-intro {
+        padding: 14px;
+    }
+
+    .training-intro .training-stat-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .training-intro .training-stat {
+        padding-inline: 8px;
+    }
+
+    #training-tabs [role="tab"] {
+        padding-inline: 9px;
+    }
+
+    #training-comparison-tab .model-card + .model-card {
+        padding-left: 0;
+        border-top: 1px solid var(--line);
+        border-left: 0;
+    }
+}
+
+@media (max-width: 390px) {
+    .training-main .training-search-controls {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "vocab_size": 4082,
+  "max_len": 128,
+  "pad_id": 0,
+  "unk_id": 1,
+  "embedding_dim": 128
+}

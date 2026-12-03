@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "bilstm": {
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 15
+    },
+    "bigru": {
+      "learning_rate": 0.001,
+      "batch_size": 32,
+      "epochs": 15
+    }
+  },
+  "split_seed": 42
+}

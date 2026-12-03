@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地 FAQ API</title>
+  <style>
+    body { margin: 2rem auto; padding: 0 1rem; max-width: 52rem; color: #20392b; font: 16px/1.6 system-ui, sans-serif; }
+    section { padding: 1rem; margin: 1rem 0; border: 1px solid #dbe4dd; border-radius: 8px; }
+    input { padding: .4rem; min-width: min(15rem, 95%); }
+    button { padding: .4rem .7rem; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: .8rem; background: #f0f5ee; }
+  </style>
+</head>
+<body>
+  <h1>本地 FAQ API</h1>
+  <p><a href="/openapi.json">查看 OpenAPI JSON</a></p>
+  <section>
+    <h2>管理平台接口</h2>
+    <ul>
+      <li><a href="/api/system/overview">系统总览</a></li>
+      <li><a href="/api/faq?page=1&amp;page_size=5">FAQ 分页</a></li>
+      <li><a href="/api/models">模型状态与配置</a></li>
+      <li><a href="/api/evaluations">分类评估与混淆矩阵</a> · <a href="/api/evaluations/retrieval">历史检索评估</a></li>
+      <li><a href="/api/history?page=1&amp;page_size=10">查询历史</a></li>
+    </ul>
+  </section>
+  <section>
+    <h2><code>GET /health</code></h2>
+    <p>检查本地模型和 FAQ 是否就绪。</p>
+    <button id="health" type="button">检查服务</button>
+  </section>
+  <section>
+    <h2><code>POST /api/faq/search</code></h2>
+    <form id="search">
+      <label>问题 <input name="question" required value="社保缴费档次选高的还是低的？"></label>
+      <button>查询 FAQ</button>
+    </form>
+  </section>
+  <section>
+    <h2><code>GET /api/faq/{faq_id}</code></h2>
+    <form id="detail">
+      <label>FAQ 编号 <input name="faq_id" required value="FAQ-0001"></label>
+      <button>读取完整答案</button>
+    </form>
+  </section>
+  <h2>响应</h2>
+  <pre id="result" aria-live="polite">选择一个接口进行本地测试。</pre>
+  <script>
+    async function showResponse(path, options) {
+      const output = document.querySelector("#result");
+      output.textContent = "请求中…";
+      try {
+        const response = await fetch(path, options);
+        const body = await response.json();
+        const historyId = response.headers.get("X-FAQ-History-Id");
+        output.textContent = "HTTP " + response.status
+          + (historyId ? " · 查询历史 #" + historyId : "") + "\n" + JSON.stringify(body, null, 2);
+      } catch {
+        output.textContent = "请求失败，请检查本地服务是否就绪。";
+      }
+    }
+    document.querySelector("#health").onclick = () => showResponse("/health");
+    document.querySelector("#search").onsubmit = (event) => {
+      event.preventDefault();
+      showResponse("/api/faq/search", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: new FormData(event.target).get("question")}),
+      });
+    };
+    document.querySelector("#detail").onsubmit = (event) => {
+      event.preventDefault();
+      showResponse("/api/faq/" + encodeURIComponent(new FormData(event.target).get("faq_id").trim()));
+    };
+  </script>
+</body>
+</html>

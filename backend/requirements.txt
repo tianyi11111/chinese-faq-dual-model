@@ -1,0 +1,7 @@
+--no-index
+--find-links ../wheelhouse
+fastapi==0.165.0
+uvicorn==0.55.0
+pydantic==2.14.4
+torch==2.15.0+cpu
+jieba==0.42.1

@@ -1,0 +1,10 @@
+* text=auto
+
+# Preserve the original export bytes on Windows checkouts.
+/config.json -text
+/vocab.json -text
+/data/** -text
+/models/** -text
+/processed/** -text
+/encoded/** -text
+/figures/** -text
